@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100k.uz — O'zbekistonning eng yirik bozori</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F6FA;
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.5;
+            min-width: 320px
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        button {
+            font-family: 'Inter', sans-serif;
+            cursor: pointer
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        ul {
+            list-style: none
+        }
+
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --red: #D90012;
+            --red-hover: #B8000F;
+            --red-light: #FFF0F1;
+            --red-border: #FFD0D3;
+            --white: #FFFFFF;
+            --gray-50: #F8F9FB;
+            --gray-100: #F1F3F7;
+            --gray-200: #E4E8F0;
+            --gray-300: #C8CFD9;
+            --gray-400: #9AA3B2;
+            --gray-500: #6B7585;
+            --gray-600: #4A5568;
+            --gray-700: #2D3748;
+            --gray-900: #111827;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+            --r-sm: 8px;
+            --r-md: 12px;
+            --r-lg: 16px;
+            --r-xl: 20px;
+            --r-2xl: 24px;
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: var(--red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 0 0;
+            position: relative;
+            z-index: 200;
+        }
+
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0
+        }
+
+        .topbar a {
+            color: rgba(255, 255, 255, 0.88);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 12px;
+        }
+
+        .topbar a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12)
+        }
+
+        .topbar-sep {
+            width: 1px;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 0 2px
+        }
+
+        .topbar-phone {
+            color: #fff !important;
+            font-weight: 600;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: #fff;
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 150;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--red);
+            letter-spacing: -1.5px;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            color: var(--gray-900)
+        }
+
+        /* Search */
+        .search-wrap {
+            flex: 1;
+            max-width: 640px;
+            position: relative;
+        }
+
+        .search-form {
+            display: flex;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--r-md);
+            overflow: hidden;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-form:focus-within {
+            border-color: var(--red);
+            box-shadow: 0 0 0 4px rgba(217, 0, 18, 0.08);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: var(--gray-900);
+            background: transparent;
+        }
+
+        .search-input::placeholder {
+            color: var(--gray-400)
+        }
+
+        .search-btn {
+            background: var(--red);
+            border: none;
+            padding: 11px 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: var(--red-hover)
+        }
+
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--r-md);
+            box-shadow: var(--shadow-xl);
+            display: none;
+            z-index: 300;
+            overflow: hidden;
+        }
+
+        .search-dropdown.show {
+            display: block
+        }
+
+        .search-hint {
+            padding: 12px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid var(--gray-100)
+        }
+
+        .search-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--gray-100);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            color: var(--gray-600);
+            margin: 10px 16px 0;
+            cursor: pointer;
+            transition: var(--transition)
+        }
+
+        .search-tag:hover {
+            background: var(--red-light);
+            color: var(--red)
+        }
+
+        .search-tags {
+            padding-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 16px
+        }
+
+        /* Header actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            margin-left: auto
+        }
+
+        .hbtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--r-md);
+            background: #fff;
+            color: var(--gray-600);
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .hbtn:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: var(--red-light)
+        }
+
+        .hbtn-primary {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red)
+        }
+
+        .hbtn-primary:hover {
+            background: var(--red-hover);
+            border-color: var(--red-hover);
+            color: #fff
+        }
+
+        .cart-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 1px 6px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .hbtn:not(.hbtn-primary) .cart-badge {
+            background: var(--red);
+            color: #fff
+        }
+
+        /* ===== CATEGORY NAV ===== */
+        .catnav {
+            background: #fff;
+            border-bottom: 1px solid var(--gray-100);
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .catnav::-webkit-scrollbar {
+            display: none
+        }
+
+        .catnav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 2px;
+        }
+
+        .catnav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-500);
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .catnav a:hover,
+        .catnav a.active {
+            color: var(--red);
+            border-bottom-color: var(--red)
+        }
+
+        .catnav a i {
+            font-size: 14px
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        .section {
+            margin-top: 28px
+        }
+
+        /* ===== SECTION HEADER ===== */
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-badge {
+            background: var(--red-light);
+            color: var(--red);
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 3px 8px;
+            letter-spacing: .3px;
+        }
+
+        .section-badge.green {
+            background: #ECFDF5;
+            color: #059669
+        }
+
+        .section-badge.blue {
+            background: #EFF6FF;
+            color: #2563EB
+        }
+
+        .section-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red);
+            transition: gap 0.2s;
+        }
+
+        .section-link:hover {
+            gap: 8px
+        }
+
+        /* ===== HERO BANNER ===== */
+        .hero {
+            margin-top: 20px;
+            border-radius: var(--r-2xl);
+            background: var(--red);
+            overflow: hidden;
+            position: relative;
+            min-height: 210px;
+            display: flex;
+        }
+
+        .hero-deco {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-deco-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.06);
+            top: -80px;
+            right: -40px
+        }
+
+        .hero-deco-2 {
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.04);
+            bottom: -60px;
+            right: 160px
+        }
+
+        .hero-deco-3 {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.07);
+            top: 30px;
+            right: 280px
+        }
+
+        .hero-left {
+            flex: 1;
+            padding: 36px 40px;
+            color: #fff;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 12px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            background: #fff;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.3)
+            }
+        }
+
+        .hero-title {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title em {
+            font-style: normal;
+            opacity: 0.8
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.78);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-subtitle span {
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .hero-cta-white {
+            background: #fff;
+            color: var(--red);
+            border: none;
+            border-radius: var(--r-md);
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+
+        .hero-cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2)
+        }
+
+        .hero-cta-ghost {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            border-radius: var(--r-md);
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s;
+        }
+
+        .hero-cta-ghost:hover {
+            background: rgba(255, 255, 255, 0.25)
+        }
+
+        .hero-right {
+            width: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: center;
+            gap: 10px;
+            padding: 24px 28px 24px 10px;
+            z-index: 1;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--r-lg);
+            padding: 16px 18px;
+            text-align: center;
+            color: #fff;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-card-num {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            display: block;
+            line-height: 1
+        }
+
+        .hero-card-lbl {
+            font-size: 11px;
+            opacity: 0.72;
+            margin-top: 4px
+        }
+
+        /* ===== STATS BAR ===== */
+        .statsbar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .stat-cell {
+            padding: 16px 20px;
+            text-align: center;
+            border-right: 1px solid var(--gray-100);
+            transition: background 0.2s;
+        }
+
+        .stat-cell:last-child {
+            border-right: none
+        }
+
+        .stat-cell:hover {
+            background: var(--gray-50)
+        }
+
+        .stat-num {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--red);
+            letter-spacing: -0.5px;
+            display: block
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--gray-400);
+            margin-top: 2px;
+            font-weight: 500
+        }
+
+        /* ===== CATEGORIES GRID ===== */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .cat-item {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--r-lg);
+            padding: 18px 10px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .cat-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--red);
+            transform: scaleX(0);
+            transition: transform 0.22s;
+            transform-origin: center;
+        }
+
+        .cat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--red-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cat-item:hover::after {
+            transform: scaleX(1)
+        }
+
+        .cat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            transition: transform 0.22s;
+        }
+
+        .cat-item:hover .cat-icon {
+            transform: scale(1.1) rotate(-3deg)
+        }
+
+        .cat-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--gray-600);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .cat-count {
+            font-size: 10px;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        /* ===== PROMO BANNERS ===== */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 12px
+        }
+
+        .promo {
+            border-radius: var(--r-xl);
+            padding: 24px 28px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.22s, box-shadow 0.22s;
+        }
+
+        .promo:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg)
+        }
+
+        .promo-red {
+            background: linear-gradient(130deg, #D90012 0%, #FF2233 100%)
+        }
+
+        .promo-dark {
+            background: linear-gradient(130deg, #0F1923 0%, #1E2D3D 100%)
+        }
+
+        .promo-amber {
+            background: linear-gradient(130deg, #92400E 0%, #D97706 100%)
+        }
+
+        .promo-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 5px;
+            line-height: 1.2
+        }
+
+        .promo-desc {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 16px;
+            line-height: 1.4
+        }
+
+        .promo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            color: #fff;
+            border-radius: var(--r-sm);
+            padding: 8px 16px;
+            font-size: 12.5px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .promo-btn:hover {
+            background: rgba(255, 255, 255, 0.28)
+        }
+
+        .promo-emoji {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 62px;
+            opacity: 0.18;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        .promo-sub-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        /* ===== PRODUCT CARDS ===== */
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .prod-grid-5 {
+            grid-template-columns: repeat(5, 1fr)
+        }
+
+        .prod-card {
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--gray-300);
+        }
+
+        .prod-img {
+            position: relative;
+            background: var(--gray-50);
+            height: 170px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .prod-card:hover .prod-img img {
+            transform: scale(1.06)
+        }
+
+        .prod-img-placeholder {
+            font-size: 48px;
+            line-height: 1
+        }
+
+        .prod-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 3px 7px;
+            line-height: 1;
+        }
+
+        .badge-red {
+            background: var(--red);
+            color: #fff
+        }
+
+        .badge-green {
+            background: #059669;
+            color: #fff
+        }
+
+        .badge-blue {
+            background: #2563EB;
+            color: #fff
+        }
+
+        .badge-orange {
+            background: #D97706;
+            color: #fff
+        }
+
+        .prod-wishlist {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            border: 1px solid var(--gray-200);
+            color: var(--gray-400);
+            font-size: 13px;
+        }
+
+        .prod-card:hover .prod-wishlist {
+            opacity: 1
+        }
+
+        .prod-wishlist:hover {
+            color: var(--red);
+            transform: scale(1.1)
+        }
+
+        .prod-body {
+            padding: 12px 12px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        .prod-title {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--gray-700);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .prod-footer {
+            margin-top: auto
+        }
+
+        .prod-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            margin-bottom: 5px
+        }
+
+        .prod-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--red);
+            letter-spacing: -0.3px
+        }
+
+        .prod-old-price {
+            font-size: 11.5px;
+            color: var(--gray-400);
+            text-decoration: line-through;
+            font-weight: 500
+        }
+
+        .prod-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .prod-orders {
+            font-size: 10.5px;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 4px
+        }
+
+        .prod-add {
+            width: 30px;
+            height: 30px;
+            background: var(--red);
+            border: none;
+            border-radius: var(--r-sm);
+            color: #fff;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .prod-add:hover {
+            background: var(--red-hover);
+            transform: scale(1.08)
+        }
+
+        .prod-add:active {
+            transform: scale(0.95)
+        }
+
+        /* ===== ADVANTAGES ===== */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--gray-200);
+            border-radius: var(--r-xl);
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+
+        .adv-item {
+            background: #fff;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            transition: background 0.2s;
+            cursor: default;
+        }
+
+        .adv-item:hover {
+            background: var(--gray-50)
+        }
+
+        .adv-icon-wrap {
+            width: 48px;
+            height: 48px;
+            background: var(--red-light);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 20px;
+        }
+
+        .adv-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--gray-900)
+        }
+
+        .adv-desc {
+            font-size: 11.5px;
+            color: var(--gray-400);
+            line-height: 1.5
+        }
+
+        /* ===== APP BANNER ===== */
+        .app-banner {
+            background: linear-gradient(130deg, #0A1628 0%, #1A2F4E 100%);
+            border-radius: var(--r-2xl);
+            padding: 30px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-banner::before {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+        }
+
+        .app-text h2 {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .app-text p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.58);
+            margin-bottom: 20px;
+            line-height: 1.5
+        }
+
+        .app-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .app-store-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--r-md);
+            padding: 10px 18px;
+            color: #fff;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .app-store-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.3)
+        }
+
+        .app-store-btn i {
+            font-size: 22px
+        }
+
+        .app-store-text {
+            text-align: left
+        }
+
+        .app-store-text small {
+            display: block;
+            font-size: 9.5px;
+            color: rgba(255, 255, 255, 0.55);
+            font-family: 'Inter', sans-serif
+        }
+
+        .app-store-text strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Inter', sans-serif
+        }
+
+        .app-visual {
+            font-size: 72px;
+            opacity: 0.35;
+            line-height: 1;
+            z-index: 1
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #fff;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 40px;
+        }
+
+        .footer-top {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 36px 24px;
+            display: grid;
+            grid-template-columns: 2.2fr 1fr 1fr 1fr;
+            gap: 32px;
+        }
+
+        .footer-brand-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--red);
+            font-style: italic;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .footer-desc {
+            font-size: 12.5px;
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            max-width: 240px;
+        }
+
+        .footer-contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .footer-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            color: var(--gray-500);
+        }
+
+        .footer-contact-list li i {
+            color: var(--red);
+            width: 14px;
+            text-align: center
+        }
+
+        .footer-col h4 {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-700);
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--gray-400);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--red)
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .footer-bottom-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--gray-400)
+        }
+
+        .payment-badges {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .pay-badge {
+            background: var(--gray-100);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gray-500);
+            letter-spacing: .3px;
+        }
+
+        /* ===== TOAST ===== */
+        .toast-wrap {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #111827;
+            color: #fff;
+            border-radius: var(--r-md);
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-xl);
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: auto;
+            max-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0)
+        }
+
+        .toast i {
+            color: #4ADE80;
+            font-size: 16px
+        }
+
+        /* ===== MOBILE BOTTOM NAV ===== */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid var(--gray-200);
+            z-index: 200;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .mobile-nav-inner {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 max(env(safe-area-inset-bottom), 8px);
+        }
+
+        .mnav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 6px 12px;
+            color: var(--gray-400);
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+        }
+
+        .mnav-item.active,
+        .mnav-item:hover {
+            color: var(--red)
+        }
+
+        .mnav-item i {
+            font-size: 20px
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-top {
+            position: fixed;
+            right: 24px;
+            bottom: 80px;
+            width: 42px;
+            height: 42px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .back-top:hover {
+            background: var(--red-hover);
+            transform: translateY(-2px)
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px) {
+            .cat-grid {
+                grid-template-columns: repeat(4, 1fr)
+            }
+
+            .promo-grid {
+                grid-template-columns: 1fr
+            }
+
+            .promo-sub-grid {
+                flex-direction: row
+            }
+
+            .prod-grid-5 {
+                grid-template-columns: repeat(4, 1fr)
+            }
+        }
+
+        @media(max-width:768px) {
+            .header-inner {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 12px 16px
+            }
+
+            .search-wrap {
+                order: 3;
+                flex: 0 0 100%
+            }
+
+            .hero-right {
+                display: none
+            }
+
+            .hero-left {
+                padding: 24px 20px
+            }
+
+            .hero-title {
+                font-size: 22px
+            }
+
+            .statsbar {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .cat-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            .prod-grid,
+            .prod-grid-5 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px
+            }
+
+            .container {
+                padding: 0 16px
+            }
+
+            .mobile-nav {
+                display: block
+            }
+
+            body {
+                padding-bottom: 64px
+            }
+
+            .back-top {
+                bottom: 88px;
+                right: 16px
+            }
+
+            .topbar-inner {
+                padding: 6px 16px
+            }
+
+            .catnav-inner {
+                padding: 0 16px
+            }
+
+            .app-visual {
+                display: none
+            }
+
+            .app-banner {
+                padding: 22px 20px
+            }
+        }
+
+        @media(max-width:480px) {
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .statsbar {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .hero-subtitle {
+                flex-direction: column;
+                gap: 6px
+            }
+
+            .hero-ctas {
+                flex-direction: column
+            }
+
+            .hero-cta-white,
+            .hero-cta-ghost {
+                justify-content: center
+            }
+
+            .promo-sub-grid {
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <a href="https://play.google.com/store/apps/details?id=uz.yuzka.shop100k" target="_blank">
+                    <i class="fab fa-google-play"></i> Google Play
+                </a>
+                <div class="topbar-sep"></div>
+                <a href="https://apps.apple.com/pl/app/100k-uz/id1529911106" target="_blank">
+                    <i class="fab fa-apple"></i> App Store
+                </a>
+            </div>
+            <div class="topbar-right">
+                <a href="tel:+998555005511" class="topbar-phone">
+                    <i class="fas fa-phone-alt"></i> +998 55 500 55-11
+                </a>
+                <div class="topbar-sep"></div>
+                <a href="https://t.me/stok_support_bot" target="_blank">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <div class="topbar-sep"></div>
+                <a href="https://admin.100k.uz/">
+                    <i class="far fa-user-circle"></i> Mening profilim
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-text">100k<span>.uz</span></div>
+            </a>
+
+            <div class="search-wrap">
+                <div class="search-form">
+                    <input type="text" class="search-input" id="searchInput"
+                        placeholder="Mahsulot, brend yoki kategoriya qidiring..." autocomplete="off">
+                    <button class="search-btn" onclick="doSearch()">
+                        <i class="fas fa-search"></i> Qidirish
+                    </button>
+                </div>
+                <div class="search-dropdown" id="searchDropdown">
+                    <div class="search-hint">Tezkor qidiruv</div>
+                    <div class="search-tags">
+                        <span class="search-tag" onclick="searchFor('Elektronika')"><i class="fas fa-mobile-alt"></i>
+                            Elektronika</span>
+                        <span class="search-tag" onclick="searchFor('Go\'zallik')"><i class="fas fa-spa"></i>
+                            Go'zallik</span>
+                        <span class="search-tag" onclick="searchFor('Bolalar')"><i class="fas fa-child"></i>
+                            Bolalar</span>
+                        <span class="search-tag" onclick="searchFor('Kitoblar')"><i class="fas fa-book"></i>
+                            Kitoblar</span>
+                        <span class="search-tag" onclick="searchFor('Sport')"><i class="fas fa-running"></i>
+                            Sport</span>
+                        <span class="search-tag" onclick="searchFor('Qurilish')"><i class="fas fa-hard-hat"></i>
+                            Qurilish</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <a href="https://admin.100k.uz/">
+                    <button class="hbtn"><i class="far fa-user"></i> Kabinet</button>
+                </a>
+                <button class="hbtn" id="langBtn" onclick="toggleLang()">
+                    <i class="fas fa-globe"></i> <span id="langLabel">UZ</span> <i class="fas fa-chevron-down"
+                        style="font-size:10px"></i>
+                </button>
+                <button class="hbtn hbtn-primary" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i> Savat
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CATEGORY NAV ===== -->
+    <nav class="catnav">
+        <div class="catnav-inner">
+            <a href="https://100k.uz/explore/9245" class="active"><i class="fas fa-mobile-alt"></i> Elektronika</a>
+            <a href="https://100k.uz/explore/9335"><i class="fas fa-blender"></i> Maishiy texnika</a>
+            <a href="https://100k.uz/explore/9386"><i class="fas fa-tshirt"></i> Kiyim</a>
+            <a href="https://100k.uz/explore/9443"><i class="fas fa-shoe-prints"></i> Poyabzallar</a>
+            <a href="https://100k.uz/explore/9501"><i class="fas fa-gem"></i> Aksessuarlar</a>
+            <a href="https://100k.uz/explore/9569"><i class="fas fa-spa"></i> Go'zallik</a>
+            <a href="https://100k.uz/explore/9656"><i class="fas fa-heartbeat"></i> Salomatlik</a>
+            <a href="https://100k.uz/explore/9718"><i class="fas fa-home"></i> Uy-ro'zg'or</a>
+            <a href="https://100k.uz/explore/9820"><i class="fas fa-hard-hat"></i> Qurilish</a>
+            <a href="https://100k.uz/explore/9916"><i class="fas fa-car"></i> Avtotovarlar</a>
+            <a href="https://100k.uz/explore/10043"><i class="fas fa-baby"></i> Bolalar</a>
+            <a href="https://100k.uz/explore/10119"><i class="fas fa-palette"></i> Xobbi</a>
+            <a href="https://100k.uz/explore/10194"><i class="fas fa-dumbbell"></i> Sport</a>
+            <a href="https://100k.uz/explore/10294"><i class="fas fa-apple-alt"></i> Oziq-ovqat</a>
+            <a href="https://100k.uz/explore/10601"><i class="fas fa-book"></i> Kitoblar</a>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <main>
+        <div class="container">
+
+            <!-- HERO -->
+            <div class="hero section">
+                <div class="hero-deco hero-deco-1"></div>
+                <div class="hero-deco hero-deco-2"></div>
+                <div class="hero-deco hero-deco-3"></div>
+                <div class="hero-left">
+                    <div class="hero-eyebrow">
+                        <span class="eyebrow-dot"></span> Yozgi chegirmalar 2026
+                    </div>
+                    <div class="hero-title">O'zbekistonning<br><em>eng yirik</em> bozori</div>
+                    <div class="hero-subtitle">
+                        <span><i class="fas fa-box"></i> 100 000+ mahsulot</span>
+                        <span><i class="fas fa-truck"></i> 3 kunda yetkazib berish</span>
+                        <span><i class="fas fa-shield-alt"></i> Kafolatlangan sifat</span>
+                    </div>
+                    <div class="hero-ctas">
+                        <a href="https://100k.uz/explore" target="_blank">
+                            <button class="hero-cta-white">Xaridni boshlash <i class="fas fa-arrow-right"></i></button>
+                        </a>
+                        <a href="https://100k.uz/explore?sort=new" target="_blank">
+                            <button class="hero-cta-ghost">Yangiliklar <i class="fas fa-star"></i></button>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-card">
+                        <span class="hero-card-num">50%</span>
+                        <div class="hero-card-lbl">gacha chegirma</div>
+                    </div>
+                    <div class="hero-card">
+                        <span class="hero-card-num">5000+</span>
+                        <div class="hero-card-lbl">aktiv sotuvchi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="statsbar section">
+                <div class="stat-cell"><span class="stat-num">100K+</span>
+                    <div class="stat-lbl">Mahsulotlar</div>
+                </div>
+                <div class="stat-cell"><span class="stat-num">18</span>
+                    <div class="stat-lbl">Kategoriya</div>
+                </div>
+                <div class="stat-cell"><span class="stat-num">5000+</span>
+                    <div class="stat-lbl">Sotuvchilar</div>
+                </div>
+                <div class="stat-cell"><span class="stat-num">2016</span>
+                    <div class="stat-lbl">Yildan beri</div>
+                </div>
+            </div>
+
+            <!-- CATEGORIES -->
+            <div class="section">
+                <div class="section-head">
+                    <div class="section-title">Kategoriyalar <span class="section-badge">18 ta</span></div>
+                    <a href="https://100k.uz/explore" target="_blank" class="section-link">Hammasini ko'rish <i
+                            class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="cat-grid">
+                    <a href="https://100k.uz/explore/9245" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#EEF2FF">📱</div>
+                        <div class="cat-label">Elektronika</div>
+                        <div class="cat-count">12 450 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9335" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FFF7ED">🏠</div>
+                        <div class="cat-label">Maishiy texnika</div>
+                        <div class="cat-count">8 320 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9386" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#F0FDF4">👗</div>
+                        <div class="cat-label">Kiyim</div>
+                        <div class="cat-count">21 100 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9443" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#EFF6FF">👟</div>
+                        <div class="cat-label">Poyabzallar</div>
+                        <div class="cat-count">6 780 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9501" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FDF4FF">💎</div>
+                        <div class="cat-label">Aksessuarlar</div>
+                        <div class="cat-count">4 200 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9569" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FFF0F6">💄</div>
+                        <div class="cat-label">Go'zallik</div>
+                        <div class="cat-count">9 450 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9656" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#ECFDF5">🌿</div>
+                        <div class="cat-label">Salomatlik</div>
+                        <div class="cat-count">3 870 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9718" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FEFCE8">🏺</div>
+                        <div class="cat-label">Uy-ro'zg'or</div>
+                        <div class="cat-count">5 100 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9820" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FFF7ED">🔨</div>
+                        <div class="cat-label">Qurilish</div>
+                        <div class="cat-count">5 600 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/9916" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#EFF6FF">🚗</div>
+                        <div class="cat-label">Avtotovarlar</div>
+                        <div class="cat-count">7 100 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/10043" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#FFF0F6">🧸</div>
+                        <div class="cat-label">Bolalar</div>
+                        <div class="cat-count">11 230 ta</div>
+                    </a>
+                    <a href="https://100k.uz/explore/10601" target="_blank" class="cat-item">
+                        <div class="cat-icon" style="background:#F0FDF4">📚</div>
+                        <div class="cat-label">Kitoblar</div>
+                        <div class="cat-count">2 340 ta</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PROMO BANNERS -->
+            <div class="section">
+                <div class="promo-grid">
+                    <a href="https://100k.uz/explore?sort=new" target="_blank" class="promo promo-red">
+                        <div class="promo-title">🎉 Yangi kelganlar</div>
+                        <div class="promo-desc">Haftaning eng so'nggi mahsulotlari — birinchi bo'lib xarid qiling</div>
+                        <button class="promo-btn">Ko'rish <i class="fas fa-arrow-right"></i></button>
+                        <div class="promo-emoji">🛍️</div>
+                    </a>
+                    <div class="promo-sub-grid">
+                        <a href="https://100k.uz/explore?sort=rating" target="_blank" class="promo promo-dark"
+                            style="flex:1">
+                            <div class="promo-title">🔥 Top mahsulotlar</div>
+                            <div class="promo-desc">Eng ko'p buyurtma berilganlar</div>
+                            <button class="promo-btn">Ko'rish <i class="fas fa-arrow-right"></i></button>
+                            <div class="promo-emoji" style="font-size:42px">⭐</div>
+                        </a>
+                        <a href="https://100k.uz/explore/9569" target="_blank" class="promo promo-amber" style="flex:1">
+                            <div class="promo-title">✨ Go'zallik & Parvarish</div>
+                            <div class="promo-desc">50% gacha chegirma</div>
+                            <button class="promo-btn">Ko'rish <i class="fas fa-arrow-right"></i></button>
+                            <div class="promo-emoji" style="font-size:42px">💄</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW PRODUCTS -->
+            <div class="section">
+                <div class="section-head">
+                    <div class="section-title">Yangi kelgan mahsulotlar <span class="section-badge green">YANGI</span>
+                    </div>
+                    <a href="https://100k.uz/explore?sort=new" target="_blank" class="section-link">Barchasini ko'rish
+                        <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="prod-grid" id="newProducts"></div>
+            </div>
+
+            <!-- POPULAR PRODUCTS -->
+            <div class="section">
+                <div class="section-head">
+                    <div class="section-title">Ommabop mahsulotlar <span class="section-badge">🔥 TOP</span></div>
+                    <a href="https://100k.uz/explore?sort=rating" target="_blank" class="section-link">Barchasini
+                        ko'rish <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="prod-grid" id="popularProducts"></div>
+            </div>
+
+            <!-- ADVANTAGES -->
+            <div class="section">
+                <div class="section-head">
+                    <div class="section-title">Nima uchun 100k.uz?</div>
+                </div>
+                <div class="adv-grid">
+                    <div class="adv-item">
+                        <div class="adv-icon-wrap"><i class="fas fa-shipping-fast"></i></div>
+                        <div class="adv-title">Tezkor yetkazib berish</div>
+                        <div class="adv-desc">O'zbekistonning barcha viloyatlariga 3 kun ichida yetkazib beriladi</div>
+                    </div>
+                    <div class="adv-item">
+                        <div class="adv-icon-wrap"><i class="fas fa-credit-card"></i></div>
+                        <div class="adv-title">Istalgan to'lov usuli</div>
+                        <div class="adv-desc">Click, Payme yoki naqd pul — qaysi qulay bo'lsa, o'sha bilan to'lang</div>
+                    </div>
+                    <div class="adv-item">
+                        <div class="adv-icon-wrap"><i class="fas fa-headset"></i></div>
+                        <div class="adv-title">Call-Center 24/7</div>
+                        <div class="adv-desc">Dam olish kunlarisiz qo'llab-quvvatlash<br><strong>+998 55 500
+                                55-11</strong></div>
+                    </div>
+                    <div class="adv-item">
+                        <div class="adv-icon-wrap"><i class="fas fa-gift"></i></div>
+                        <div class="adv-title">Bonus tizimi</div>
+                        <div class="adv-desc">Doimiy mijozlar uchun sovg'alar va bonuslar taqdim etiladi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APP BANNER -->
+            <div class="section">
+                <div class="app-banner">
+                    <div class="app-text">
+                        <h2>100k.uz ilovasini yuklab oling</h2>
+                        <p>Qulay xarid tajribasi — istalgan vaqtda, istalgan joyda.<br>Maxsus ilova chegirmalari va tez
+                            buyurtma berish.</p>
+                        <div class="app-btns">
+                            <a href="https://play.google.com/store/apps/details?id=uz.yuzka.shop100k" target="_blank"
+                                class="app-store-btn">
+                                <i class="fab fa-google-play"></i>
+                                <div class="app-store-text">
+                                    <small>Yuklab olish</small>
+                                    <strong>Google Play</strong>
+                                </div>
+                            </a>
+                            <a href="https://apps.apple.com/pl/app/100k-uz/id1529911106" target="_blank"
+                                class="app-store-btn">
+                                <i class="fab fa-apple"></i>
+                                <div class="app-store-text">
+                                    <small>Yuklab olish</small>
+                                    <strong>App Store</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="app-visual">📱</div>
+                </div>
+            </div>
+
+        </div><!-- /container -->
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div>
+                <div class="footer-brand-name">100k.uz</div>
+                <div class="footer-desc">O'zbekistonning eng yirik onlayn bozori. 2016 yildan beri ishonchli xizmat va
+                    sifatli mahsulotlar.</div>
+                <ul class="footer-contact-list">
+                    <li><i class="fas fa-phone-alt"></i> +998 55 500 55-11</li>
+                    <li><i class="fab fa-telegram"></i> @stok_support_bot</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Sahifalar</h4>
+                <div class="footer-links">
+                    <a href="https://admin.100k.uz/">Mening kabinetim</a>
+                    <a href="https://100k.uz/pages/about">Biz haqimizda</a>
+                    <a href="https://100k.uz/pages/contacts">Aloqa uchun</a>
+                    <a href="https://100k.uz/pages/privacy-policy">Ommaviy oferta</a>
+                    <a href="https://100k.uz/explore">Barcha mahsulotlar</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Kategoriyalar</h4>
+                <div class="footer-links">
+                    <a href="https://100k.uz/explore/9245">Elektronika</a>
+                    <a href="https://100k.uz/explore/9386">Kiyim</a>
+                    <a href="https://100k.uz/explore/9569">Go'zallik</a>
+                    <a href="https://100k.uz/explore/9656">Salomatlik</a>
+                    <a href="https://100k.uz/explore/10601">Kitoblar</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Ilovalar</h4>
+                <div class="footer-links">
+                    <a href="https://play.google.com/store/apps/details?id=uz.yuzka.shop100k" target="_blank"><i
+                            class="fab fa-google-play"></i> Google Play</a>
+                    <a href="https://apps.apple.com/pl/app/100k-uz/id1529911106" target="_blank"><i
+                            class="fab fa-apple"></i> App Store</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <div class="footer-copy">© 2016–2026 100K.UZ — Barcha huquqlar himoyalangan</div>
+                <div class="payment-badges">
+                    <span class="pay-badge">Click</span>
+                    <span class="pay-badge">Payme</span>
+                    <span class="pay-badge">Naqd</span>
+                    <span class="pay-badge">Uzcard</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav">
+        <div class="mobile-nav-inner">
+            <button class="mnav-item active" onclick="location.href='#'"><i class="fas fa-home"></i>Bosh sahifa</button>
+            <button class="mnav-item" onclick="location.href='https://100k.uz/explore'"><i
+                    class="fas fa-search"></i>Qidirish</button>
+            <button class="mnav-item" onclick="openCart()"><i class="fas fa-shopping-cart"></i>Savat</button>
+            <button class="mnav-item" onclick="location.href='https://admin.100k.uz/'"><i
+                    class="far fa-user"></i>Kabinet</button>
+        </div>
+    </nav>
+
+    <!-- BACK TO TOP -->
+    <button class="back-top" id="backTop" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script>
+        // ===== DATA =====
+        const newProducts = [
+            { title: "O'quv kompyuteri — Bolalar uchun interaktiv", price: "149 000", old: "199 000", orders: 5397, emoji: "🖥️", disc: 25, url: "https://100k.uz/shop/product/oquv-kompyuteri-bolalar-uchun-interaktiv-oquv-kompyuteri" },
+            { title: "Damas pechka havo deflektori", price: "159 000", old: null, orders: 5396, emoji: "🚗", disc: null, badge: "YANGI", url: "https://100k.uz/shop/product/damas-pechka-havo-deflektori" },
+            { title: "WartOff 20g — Siğil va Teri O'simtalariga Qarshi Malham", price: "69 000", old: "149 000", orders: 5395, emoji: "💊", disc: 54, url: "https://100k.uz/shop/product/wartoff-20-g-sigil-va-teri-osimtalariga-qarshi-malham" },
+            { title: "Timilk Veinguard Herbal Spray — Oyoqlar uchun Sprey 30ml", price: "79 000", old: "140 000", orders: 5394, emoji: "🌿", disc: 44, url: "https://100k.uz/shop/product/timilk-veinguard-herbal-spray-oyoqlar-uchun-osimlik-asosidagi-sprey-30-ml-3Vz9" },
+            { title: "Chivin to'ri oyna uchun, 150x150 sm", price: "69 000", old: "99 000", orders: 5391, emoji: "🪟", disc: 30, url: "https://100k.uz/shop/product/chivin-tori-oyna-uchun-pashsha-va-hashoratlarga-qarshi-150x150-sm" },
+            { title: "Muqaddima — Ibn Xaldun (1-2-3-qismlar) to'plam", price: "289 000", old: "399 000", orders: 5388, emoji: "📖", disc: 28, url: "https://100k.uz/shop/product/muqaddima-ibn-xaldun-1-2-3-qismlar-toplam-va-alohida-sotuvda" },
+            { title: "Islom psixologiyasi — muallif Ma'ruf Zurayq", price: "119 000", old: "199 000", orders: 5387, emoji: "📗", disc: 40, url: "https://100k.uz/shop/product/islom-psixologiyasi-muallif-maruf-zurayq" },
+            { title: "Ovozli effektga ega antistress o'yinchoq", price: "59 000", old: null, orders: 5386, emoji: "🪀", disc: null, badge: "YANGI", url: "https://100k.uz/shop/product/ovozli-effektga-ega-antistress-oyinchoq" },
+        ];
+
+        const popularProducts = [
+            { title: "Qoshlar uchun fiksator gel ASEL — Shaffof va Uzoq Muddatli", price: "97 000", old: "126 000", orders: 2563, emoji: "💅", disc: 23, url: "https://100k.uz/shop/product/qosh-uchun-feksator-asel" },
+            { title: "Iyak ko'tarish uchun bandaj vakumli", price: "127 000", old: "165 000", orders: 2710, emoji: "😮", disc: 23, url: "https://100k.uz/shop/product/iyak-kutarish-uchun-bandaj-vakumlik" },
+            { title: "Elektr tirnoq kesgich — Uzoq muddatli batareya, xavfsiz", price: "77 000", old: "100 000", orders: 2649, emoji: "✂️", disc: 23, url: "https://100k.uz/shop/product/tirnoq-olgich-nail-electric" },
+            { title: "Oltin Yuz Niqobi — Luks Namlantiruvchi va Yoshartiruvchi", price: "49 000", old: "64 000", orders: 2624, emoji: "✨", disc: 23, url: "https://100k.uz/shop/product/gold-mask-yuz-uchun-niqob" },
+            { title: "Quruq Shampun — Sochni Yangilash va Tozalash", price: "59 000", old: "103 000", orders: 2602, emoji: "🧴", disc: 43, url: "https://100k.uz/shop/product/quruq-shampun-shuyuxilng" },
+            { title: "Lablar uchun namlantiruvchi bo'yoq Besk", price: "49 000", old: "64 000", orders: 2461, emoji: "💋", disc: 23, url: "https://100k.uz/shop/product/lab-uchun-bo-yoq-besk" },
+            { title: "Oqartiruvchi Pishloq sovuni", price: "9 000", old: "19 000", orders: 2430, emoji: "🧼", disc: 53, url: "https://100k.uz/shop/product/oqartiruvchi-pishloq-sovuni-2" },
+            { title: "Yuz uchun matlashtiruvchi primer — Terini tayyorlash", price: "69 000", old: "90 000", orders: 2440, emoji: "🎨", disc: 23, url: "https://100k.uz/shop/product/makiyaj-asosi-yuzni-matlashtiruvchi-premir-35-gr" },
+        ];
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts(products, containerId) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = products.map(p => `
+    <div class="prod-card" onclick="window.open('${p.url}','_blank')">
+      <div class="prod-img">
+        <div class="prod-img-placeholder">${p.emoji}</div>
+        ${p.disc ? `<span class="prod-badge badge-red">-${p.disc}%</span>` : p.badge ? `<span class="prod-badge badge-green">${p.badge}</span>` : ''}
+        <button class="prod-wishlist" onclick="wishlist(event,'${p.title}')"><i class="far fa-heart"></i></button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-title">${p.title}</div>
+        <div class="prod-footer">
+          <div class="prod-price-row">
+            <span class="prod-price">${p.price} so'm</span>
+            ${p.old ? `<span class="prod-old-price">${p.old}</span>` : ''}
+          </div>
+          <div class="prod-meta">
+            <div class="prod-orders"><i class="fas fa-box-open"></i> ${p.orders.toLocaleString()} buyurtma</div>
+            <button class="prod-add" onclick="addToCart(event,'${p.title}')"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        renderProducts(newProducts, 'newProducts');
+        renderProducts(popularProducts, 'popularProducts');
+
+        // ===== CART =====
+        let cartCount = 0;
+        function addToCart(e, title) {
+            e.stopPropagation();
+            cartCount++;
+            document.getElementById('cartCount').textContent = cartCount;
+            showToast(`<i class="fas fa-check-circle"></i> Savatga qo'shildi`);
+        }
+        function openCart() {
+            if (cartCount === 0) showToast(`<i class="fas fa-info-circle"></i> Savat bo'sh`, '#F59E0B');
+            else showToast(`<i class="fas fa-shopping-cart"></i> Savatda ${cartCount} ta mahsulot`);
+        }
+
+        // ===== WISHLIST =====
+        function wishlist(e, title) {
+            e.stopPropagation();
+            const btn = e.currentTarget;
+            btn.style.color = '#D90012';
+            btn.innerHTML = '<i class="fas fa-heart"></i>';
+            showToast(`<i class="fas fa-heart" style="color:#F43F5E"></i> Sevimlilar ro'yxatiga qo'shildi`);
+        }
+
+        // ===== TOAST =====
+        function showToast(html, bg) {
+            const wrap = document.getElementById('toastWrap');
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.innerHTML = html;
+            if (bg) t.style.background = bg;
+            wrap.appendChild(t);
+            requestAnimationFrame(() => { requestAnimationFrame(() => t.classList.add('show')); });
+            setTimeout(() => {
+                t.classList.remove('show');
+                setTimeout(() => t.remove(), 400);
+            }, 2800);
+        }
+
+        // ===== SEARCH =====
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+        searchInput.addEventListener('focus', () => searchDropdown.classList.add('show'));
+        searchInput.addEventListener('blur', () => setTimeout(() => searchDropdown.classList.remove('show'), 200));
+        searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+        function doSearch() {
+            const v = searchInput.value.trim();
+            if (v) window.open(`https://100k.uz/search?search=${encodeURIComponent(v)}`, '_blank');
+        }
+        function searchFor(term) {
+            searchInput.value = term;
+            doSearch();
+        }
+
+        // ===== LANGUAGE =====
+        const langs = ['UZ', 'RU', 'EN'];
+        let langIdx = 0;
+        function toggleLang() {
+            langIdx = (langIdx + 1) % langs.length;
+            document.getElementById('langLabel').textContent = langs[langIdx];
+            showToast(`<i class="fas fa-globe"></i> Til: ${langs[langIdx]}`);
+        }
+
+        // ===== BACK TO TOP =====
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            backTop.classList.toggle('show', window.scrollY > 400);
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== CATNAV ACTIVE =====
+        document.querySelectorAll('.catnav a').forEach(a => {
+            a.addEventListener('click', function (e) {
+                document.querySelectorAll('.catnav a').forEach(x => x.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ===== SCROLL REVEAL (lightweight) =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.prod-card, .cat-item, .promo, .adv-item, .hero-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.4s ease, transform 0.4s ease, box-shadow 0.22s ease, border-color 0.22s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
